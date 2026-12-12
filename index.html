@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple task manager built for a GitHub Actions CI/CD project.">
+  <title>TaskFlow | To-Do List</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">MY DAILY SPACE</p>
+        <h1>TaskFlow<span>.</span></h1>
+        <p class="subtitle">A little progress every day adds up.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="composer" aria-label="Add a task">
+      <label class="sr-only" for="task-input">New task</label>
+      <input id="task-input" type="text" maxlength="100" placeholder="What needs to be done?" autocomplete="off">
+      <button id="add-button" type="button">Add task <span aria-hidden="true">+</span></button>
+    </section>
+    <p class="error" id="error-message" role="alert" aria-live="polite"></p>
+
+    <section class="task-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR LIST</p>
+          <h2>Today's tasks</h2>
+        </div>
+        <span class="counter" id="task-counter">0 tasks left</span>
+      </div>
+      <div class="filters" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="active" type="button">Active</button>
+        <button class="filter" data-filter="completed" type="button">Completed</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <div id="empty-state" class="empty-state">
+        <span aria-hidden="true">✦</span>
+        <p>No tasks here yet.</p>
+        <small>Add a task and make today count.</small>
+      </div>
+      <footer class="panel-footer">
+        <span id="completed-count">0 completed</span>
+        <button id="clear-completed" class="text-button" type="button">Clear completed</button>
+      </footer>
+    </section>
+    <p class="footer-note">Built with HTML, CSS, JavaScript & GitHub Actions.</p>
+  </main>
+</body>
+</html>
